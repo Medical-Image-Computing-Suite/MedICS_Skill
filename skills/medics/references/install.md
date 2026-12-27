@@ -25,11 +25,34 @@ On Windows, `~` means the user's home directory. For example, Codex user scope i
 
 ## Install or locate MedICS separately
 
-The agent needs shell access to the `medics` executable. After MedICS is installed, open a new shell and check:
+The skill installer does not install the MedICS runtime. For the supported desktop setup, use the [official MedICS installer](https://medical-image-computing-suite.github.io/get-started.html). It installs a portable Python runtime and creates the MedICS launcher. Direct commands:
+
+```powershell
+Invoke-WebRequest -Uri "https://medical-image-computing-suite.github.io/installer/install.bat" -OutFile "$env:TEMP\medics-install.bat"; & "$env:TEMP\medics-install.bat"
+```
+
+```sh
+curl -fsSL https://medical-image-computing-suite.github.io/installer/install.sh | bash
+```
+
+If you already manage a Python environment, MedICS requires Python 3.11 or later. Create and activate it, then install the runtime from PyPI:
+
+```sh
+python -m venv .venv
+# macOS or Linux
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install medics
+```
+
+On Windows, if `python` does not select Python 3.11 or later, use the matching launcher, for example `py -3.11 -m venv .venv` and then `.venv\Scripts\python.exe -m pip install medics`.
+
+The agent needs shell access to the `medics` executable from the environment where the runtime is installed. Verify and launch MedICS with:
 
 ```sh
 medics --help
 medics tool --status
+medics
 ```
 
 If the shell cannot find `medics`, configure PATH or start the agent from the environment where MedICS is installed. The skill installer does not repair PATH and does not install application dependencies.
