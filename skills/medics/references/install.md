@@ -2,15 +2,23 @@
 
 This skill folder contains instructions for a compatible coding agent. It does not contain the MedICS application, the `medics` CLI executable, Python dependencies, or extension packages. Install the skill and the MedICS runtime as separate components.
 
-## Install from the MedICS repository
+## Install into Codex or Claude Code
 
-From a project directory, run:
+Install or verify the MedICS runtime first using the instructions in [Install or locate MedICS separately](#install-or-locate-medics-separately). The runtime is shared by Codex and Claude Code; install it once on the machine. Then run the relevant Skill command from the project directory where the Skill should be installed.
 
-```sh
-npx skills add Medical-Image-Computing-Suite/MedICS_Skill --skill medics
+**Codex:**
+
+```powershell
+npx.cmd skills add Medical-Image-Computing-Suite/MedICS_Skill --skill medics --agent codex --project
 ```
 
-Choose the target agent and project or user scope when prompted. Install from a trusted repository revision. Start a new agent session after installation so it discovers the skill.
+**Claude Code:**
+
+```powershell
+npx.cmd skills add Medical-Image-Computing-Suite/MedICS_Skill --skill medics --agent claude-code --project
+```
+
+These examples use project scope. Replace `--project` with `--global` for user scope. On shells where `npx` runs directly, the `.cmd` suffix can be omitted. Install from a trusted repository revision and start a new agent session after installation.
 
 ## Manual installation
 
@@ -25,7 +33,7 @@ On Windows, `~` means the user's home directory. For example, Codex user scope i
 
 ## Install or locate MedICS separately
 
-The skill installer does not install the MedICS runtime. For the supported desktop setup, use the [official MedICS installer](https://medical-image-computing-suite.github.io/get-started.html). It installs a portable Python runtime and creates the MedICS launcher. Direct commands:
+The Skill commands above do not install the MedICS runtime. Install MedICS once on the machine where the agent will run. For the supported desktop setup, use the [official MedICS installer](https://medical-image-computing-suite.github.io/get-started.html). It installs a portable Python runtime and creates the MedICS launcher. Direct commands:
 
 ```powershell
 Invoke-WebRequest -Uri "https://medical-image-computing-suite.github.io/installer/install.bat" -OutFile "$env:TEMP\medics-install.bat"; & "$env:TEMP\medics-install.bat"
@@ -47,7 +55,7 @@ python -m pip install medics
 
 On Windows, if `python` does not select Python 3.11 or later, use the matching launcher, for example `py -3.11 -m venv .venv` and then `.venv\Scripts\python.exe -m pip install medics`.
 
-The agent needs shell access to the `medics` executable from the environment where the runtime is installed. Verify and launch MedICS with:
+The agent needs shell access to the `medics` executable from the environment where the runtime is installed. Open a new terminal if the installer changed PATH. Verify and launch MedICS with:
 
 ```sh
 medics --help
