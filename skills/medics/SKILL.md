@@ -129,7 +129,7 @@ MedICS exposes its own tools to Codex and OpenCode through the CLI described abo
 Install this skill folder into the agent's skill directory; install MedICS separately. Project install keeps the skill with a repository, while user install makes it available across repositories.
 
 ```sh
-npx skills add Medical-Image-Computing-Suite/MedICS --skill medics
+npx skills add Medical-Image-Computing-Suite/MedICS_Skill --skill medics
 ```
 
 The installer prompts for a supported agent and scope. For manual installation, copy the whole `skills/medics` folder, preserving `SKILL.md` and `references/`, into one of these locations:

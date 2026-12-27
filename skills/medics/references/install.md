@@ -7,7 +7,7 @@ This skill folder contains instructions for a compatible coding agent. It does n
 From a project directory, run:
 
 ```sh
-npx skills add Medical-Image-Computing-Suite/MedICS --skill medics
+npx skills add Medical-Image-Computing-Suite/MedICS_Skill --skill medics
 ```
 
 Choose the target agent and project or user scope when prompted. Install from a trusted repository revision. Start a new agent session after installation so it discovers the skill.
